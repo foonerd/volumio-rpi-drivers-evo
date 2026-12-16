@@ -13,7 +13,7 @@ for the kernel to catch up.
 
 ## What it provides
 
-| Unit | 6.12.115 | 6.18.60 | Provides |
+| Unit | 6.12.119 | 6.18.65 | Provides |
 | --- | --- | --- | --- |
 | `usb-audio` | yes | yes | `snd-usb-audio` with native DSD formats and device quirks for USB DACs |
 | `ax88179` | yes | yes | ASIX AX88179/AX88178A USB 3.0 Gigabit Ethernet, vendor driver, for ASIX's own and the rebranded adapters |
@@ -28,24 +28,29 @@ for the kernel to catch up.
 
 USB adapters served, counted as distinct USB device IDs:
 
-| | Kernel 6.12.115 as shipped | Kernel 6.18.60 as shipped | With this repository |
+| | Kernel 6.12.119 as shipped | Kernel 6.18.65 as shipped | With this repository |
 | --- | --- | --- | --- |
 | Realtek Wi-Fi 5 (rtw88) | 52 | 132 | 133 |
 | Realtek Wi-Fi 6 and 7 (rtw89) | 0 | 33 | 77 |
 | Realtek Ethernet (r8152) | 30 | 32 | 35 |
-| Bluetooth (btusb), devices with their own entry | 350 | 361 | 385 and 386 |
+| Bluetooth (btusb), devices with their own entry | 350 | 361 | 385 |
 
 ## Kernels and boards
 
 | Target | Kernel | Source |
 | --- | --- | --- |
+| `6.12.119-rpt` | 6.12.119, package `1:6.12.119-1+rpt1` | Raspberry Pi OS bookworm |
+| `6.18.65-rpt` | 6.18.65, package `1:6.18.65-1+rpt1` | Raspberry Pi OS trixie |
 | `6.12.115-rpt` | 6.12.115, package `1:6.12.115-1+rpt1` | Raspberry Pi OS bookworm |
 | `6.18.60-rpt` | 6.18.60, package `1:6.18.60-1+rpt1` | Raspberry Pi OS trixie |
 
-A target is built for each flavour of its kernel. The kernel release is
-`<kernel>+rpt-<flavour>`, for example `6.12.115+rpt-rpi-v8`.
+Each target has its own set under `sets/`. The tables above describe the two
+newest; the sets for the kernels before them stay as they were built.
 
-| Flavour | Boards | 6.12.115-rpt | 6.18.60-rpt |
+A target is built for each flavour of its kernel. The kernel release is
+`<kernel>+rpt-<flavour>`, for example `6.12.119+rpt-rpi-v8`.
+
+| Flavour | Boards | 6.12 targets | 6.18 targets |
 | --- | --- | --- | --- |
 | `rpi-v6` | Pi 1, Zero, Zero W, CM1 | yes | yes |
 | `rpi-v7` | Pi 2, Pi 3, Pi 3+, Zero 2 W, CM3, CM3+ with a 32-bit kernel | yes | yes |
@@ -91,7 +96,7 @@ A build stops, and writes no archive, unless:
 ## Building
 
 ```sh
-./build 6.12.115-rpt
+./build 6.12.119-rpt
 ```
 
 This downloads and verifies the kernel source and, for each flavour, the
@@ -99,8 +104,8 @@ kernel's configuration and symbol versions; builds every unit for every
 flavour; and writes:
 
 ```text
-output/volumio-rpi-drivers-6.12.115-rpt.tar.gz
-output/volumio-rpi-drivers-6.12.115-rpt.tar.gz.sha256
+output/volumio-rpi-drivers-6.12.119-rpt.tar.gz
+output/volumio-rpi-drivers-6.12.119-rpt.tar.gz.sha256
 ```
 
 The first run of a target also builds its builder images. Under emulation a
@@ -109,14 +114,14 @@ flavour takes a few minutes.
 Build one flavour only; the result stays in `work/` and no archive is written:
 
 ```sh
-./build 6.12.115-rpt rpi-v8
+./build 6.12.119-rpt rpi-v8
 ```
 
 Include the units that are built only on request; the result goes to
 `work/<target>/pkg-all/` and is never packed:
 
 ```sh
-./build -a 6.12.115-rpt rpi-v8
+./build -a 6.12.119-rpt rpi-v8
 ```
 
 Downloads, kernel trees and intermediate files live in `work/`. Delete that
@@ -157,9 +162,9 @@ overwritten.
 For the kernel the device is running:
 
 ```sh
-tar -xzf volumio-rpi-drivers-6.12.115-rpt.tar.gz
-sudo cp -r volumio-rpi-drivers-6.12.115-rpt/lib/modules/"$(uname -r)" /lib/modules/
-sudo cp -r volumio-rpi-drivers-6.12.115-rpt/lib/firmware/. /lib/firmware/
+tar -xzf volumio-rpi-drivers-6.12.119-rpt.tar.gz
+sudo cp -r volumio-rpi-drivers-6.12.119-rpt/lib/modules/"$(uname -r)" /lib/modules/
+sudo cp -r volumio-rpi-drivers-6.12.119-rpt/lib/firmware/. /lib/firmware/
 sudo depmod -a
 ```
 
